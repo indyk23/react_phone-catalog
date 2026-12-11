@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 
-const HeartIcon = () => (
+export const HeartIcon = ({ filled = false }: { filled?: boolean }) => (
   <svg
     width="16"
     height="16"
@@ -16,6 +16,7 @@ const HeartIcon = () => (
       3.8 2.2 2.5 3.5C1.2 4.8 1.2 6.9
       2.5 8.2L8 13.5L13.5 8.2C14.8 6.9 14.8 4.8 13.5
       3.5Z"
+      fill={filled ? '#EB5757' : 'none'}
       stroke="currentColor"
       strokeWidth="1.3"
       strokeLinecap="round"
@@ -145,7 +146,7 @@ const MenuIcon = ({ isOpen }: { isOpen: boolean }) => (
   </svg>
 );
 
-export { HeartIcon, HomeIcon };
+export { HomeIcon };
 
 export const Header = () => {
   const { cart, favorites } = useShop();

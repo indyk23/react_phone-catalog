@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Product, useShop } from '../../context/ShopContext';
+import { HeartIcon } from '../Header/Header';
 
 const colorMap: Record<string, string> = {
   black: '#1f2024',
@@ -29,6 +30,7 @@ const colorMap: Record<string, string> = {
 
 export const ProductCard = ({ product }: { product: Product }) => {
   const { cart, favorites, addCart, toggleFavorite } = useShop();
+
   const added = cart.some(item => item.product.id === product.id);
   const favorite = favorites.some(item => item.id === product.id);
   const image = `/${product.image || 'img/product-not-found.png'}`;
@@ -69,10 +71,12 @@ export const ProductCard = ({ product }: { product: Product }) => {
         <span>Screen</span>
         <b>{product.screen || '—'}</b>
       </div>
+
       <div className="spec">
         <span>Capacity</span>
         <b>{product.capacity || '—'}</b>
       </div>
+
       <div className="spec">
         <span>RAM</span>
         <b>{product.ram || '—'}</b>
@@ -85,13 +89,14 @@ export const ProductCard = ({ product }: { product: Product }) => {
         >
           {added ? 'Added to cart' : 'Add to cart'}
         </button>
+
         <button
           className={`heart ${favorite ? 'selected' : ''}`}
           onClick={() => toggleFavorite(product)}
           aria-label="Toggle favorite"
           aria-pressed={favorite}
         >
-          ♥
+          <HeartIcon filled={favorite} />
         </button>
       </div>
     </article>
